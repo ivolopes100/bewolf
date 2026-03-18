@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Be Wolf" />
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)" />
+<script>
+  const WOLF_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1A1917"/><g transform="translate(78,68) scale(0.70)"><path fill="#F0EEE8" d="M483.009,360.176c-1.424-13.064-3.35-25.629-5.698-37.614c-5.947-30.987-14.822-58.301-23.956-81.165c-19.686-48.919-41.045-77.566-41.045-77.566s9.886-14.242,12.484-67.52c0.248-3.682,0.331-7.453,0.417-11.478c1.088-43.307-15.412-71.954-28.398-81.337c-5.861-4.352-10.973-4.688-13.404-0.753c-3.096,4.778-14.238,21.195-27.138,39.789c-1.174,1.596-2.348,3.273-3.518,5.031c-21.028,30.406-45.07,64.748-45.07,64.748H256h-51.684c0,0-24.042-34.341-45.069-64.748c-1.17-1.758-2.344-3.435-3.517-5.031C142.829,23.94,131.687,7.522,128.591,2.744c-2.429-3.935-7.542-3.599-13.404,0.753c-12.986,9.383-29.486,38.03-28.398,81.337c0.086,4.025,0.168,7.796,0.417,11.478c2.597,53.278,12.483,67.52,12.483,67.52s-21.359,28.648-41.045,77.566c-9.133,22.864-18.009,50.178-23.956,81.165c-2.347,11.984-4.274,24.55-5.697,37.614c-0.086,0.589-0.086,1.26-0.168,1.849l1.174-0.09l0.667-0.081h1.006l47.078-2.928l-6.282,50.758l49.589-7.706l8.377,36.272l36.309-19.142c11.607,31.143,26.868,70.678,33.257,81.075c10.938,17.85,35.02,12.754,52.534,2.561c1.297-0.761,2.376-1.448,3.346-2.103c0.969,0.654,2.041,1.342,3.354,2.103c17.51,10.193,41.585,15.289,52.526-2.561c6.389-10.406,21.743-49.974,33.424-81.116l36.386,19.184l8.377-36.272l49.589,7.706l-6.283-50.758l47.078,2.928h1.007l0.666,0.081l1.174,0.09C483.094,361.436,483.094,360.765,483.009,360.176zM128.845,146.056c-12.823-14.814-18.21-50.93-13.866-67.839c2.724-10.66,13.182-15.068,19.727-7.542c6.56,7.534,29.568,49.638,29.568,49.638S132.072,144.445,128.845,146.056zM168.045,329.386c0,0-13.96-29.318-16.753-40.484c34.901,0,48.865,19.543,54.448,25.13l8.376,18.152L168.045,329.386zM283.638,456.066c-10.671,13.596-20.635,14.022-27.642,14.022c-7.006,0-16.962-0.426-27.646-14.022c-8.561-10.888-1.559-24.14,9.35-24.14c3.89,0,18.295,0,18.295,0s14.414,0,18.303,0C285.212,431.926,292.218,445.178,283.638,456.066zM343.955,329.386l-46.072,2.798l8.377-18.152c5.583-5.587,19.547-25.13,54.448-25.13C357.915,300.067,343.955,329.386,343.955,329.386zM383.143,146.056c-3.223-1.611-35.42-25.743-35.42-25.743s23.003-42.104,29.555-49.638c6.548-7.526,17.003-3.117,19.739,7.542C401.365,95.126,395.965,131.241,383.143,146.056z"/></g></svg>`;
+
+  function setupIcons(pngUrl) {
+    const manifest = {
+      name: "Be Wolf", short_name: "Be Wolf",
+      description: "Biblioteca de exercícios de mobilidade",
+      start_url: "./", display: "standalone", orientation: "portrait",
+      background_color: "#1A1917", theme_color: "#1A1917",
+      icons: [
+        { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" },
+        { src: pngUrl, sizes: "192x192", type: "image/png" }
+      ]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], {type:"application/json"});
+    const mLink = document.createElement("link"); mLink.rel="manifest"; mLink.href=URL.createObjectURL(mBlob); document.head.appendChild(mLink);
+    const aLink = document.createElement("link"); aLink.rel="apple-touch-icon"; aLink.href=pngUrl; document.head.appendChild(aLink);
+    const fLink = document.createElement("link"); fLink.rel="icon"; fLink.type="image/png"; fLink.href=pngUrl; document.head.appendChild(fLink);
+  }
+  const _img = new Image();
+  _img.onload = function() {
+    const c = document.createElement("canvas"); c.width=512; c.height=512;
+    c.getContext("2d").drawImage(_img,0,0,512,512);
+    setupIcons(c.toDataURL("image/png")); URL.revokeObjectURL(_img.src);
+  };
+  _img.onerror = function() { setupIcons("data:image/svg+xml,"+encodeURIComponent(WOLF_SVG)); };
+  _img.src = URL.createObjectURL(new Blob([WOLF_SVG],{type:"image/svg+xml"}));
+</script>
+<title>Be Wolf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg:#F5F3EE;--surface:#FFFFFF;--surface2:#EDEBE5;
+    --text:#1A1917;--text2:#6B6960;--text3:#A8A69E;
+    --border:rgba(26,25,23,0.1);--border2:rgba(26,25,23,0.18);
+    --accent:#1A1917;--accent-text:#F5F3EE;
+    --green:#0F6E56;--amber:#BA7517;--amber-bg:#FAEEDA;
+    --radius:14px;--radius-sm:8px;
+    --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{--bg:#141412;--surface:#1E1D1A;--surface2:#272623;--text:#F0EEE8;--text2:#908E85;--text3:#5A5850;--border:rgba(240,238,232,0.08);--border2:rgba(240,238,232,0.14);}
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+
+  /* TOPBAR */
+  .topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 20px 10px;}
+  .topbar-inner{max-width:640px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
+  .brand{display:flex;flex-direction:column;gap:1px;}
+  .app-label{font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+  .app-label.admin-mode{color:var(--amber);}
+  .app-name{font-size:20px;font-weight:500;color:var(--text);line-height:1.1;}
+  .topbar-right{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+  .count-pill{font-family:var(--mono);font-size:12px;color:var(--text2);background:var(--surface2);border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .icon-btn{background:none;border:1px solid var(--border2);border-radius:20px;padding:4px 11px;font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;}
+  .icon-btn:hover{color:var(--text);border-color:var(--text3);}
+  .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s;}
+  .sync-dot.synced{background:var(--green);}
+  .sync-dot.syncing{background:#E9A200;animation:pulse 1s infinite;}
+  .sync-dot.error{background:#C0392B;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .motto-bar{max-width:640px;margin:0 auto;padding:8px 20px 2px;}
+  .motto{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--text3);letter-spacing:.02em;}
+
+  /* FILTERS */
+  .filter-wrap{position:sticky;top:73px;z-index:9;background:var(--bg);padding:8px 0 0;border-bottom:1px solid var(--border);}
+  .tipo-row{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;padding:0 36px 8px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .tipo-row-reset{position:absolute;left:14px;top:50%;transform:translateY(-60%);width:16px;height:16px;border:none;background:transparent;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .15s;}
+  .tipo-row-reset:hover{color:var(--text);}
+  .tipo-row-reset svg{width:10px;height:10px;}
+  .filter-row{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px;cursor:grab;user-select:none;}
+  .filter-row:active{cursor:grabbing;}
+  .filter-row::-webkit-scrollbar{display:none;}
+  .f-btn{flex-shrink:0;padding:5px 13px;border:1px solid var(--border2);border-radius:20px;background:transparent;font-family:var(--sans);font-size:13px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .f-btn:hover{border-color:var(--text3);color:var(--text);}
+  .f-btn.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent);}
+  .f-btn.tipo{font-size:12px;padding:5px 14px;}
+  .f-btn.tipo.t-along{border-color:#085041;color:#085041;}
+  .f-btn.tipo.t-along.active{background:#085041;color:#F0EEE8;border-color:#085041;}
+  .f-btn.tipo.t-exer{border-color:#0C447C;color:#0C447C;}
+  .f-btn.tipo.t-exer.active{background:#0C447C;color:#F0EEE8;border-color:#0C447C;}
+  .f-btn.tipo.t-ativo{border-color:#BA7517;color:#BA7517;}
+  .f-btn.tipo.t-ativo.active{background:#BA7517;color:#F0EEE8;border-color:#BA7517;}
+  .filter-reset{flex-shrink:0;width:16px;height:16px;border:none;background:transparent;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .15s;}
+  .filter-reset:hover{color:var(--text);}
+  .filter-reset svg{width:10px;height:10px;}
+  .ex-tipo-tag{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:2px 7px;border-radius:4px;}
+  .ex-tipo-tag.t-along{color:#085041;background:#E1F5EE;border:1px solid #9FE1CB;}
+  .ex-tipo-tag.t-exer{color:#0C447C;background:#E6F1FB;border:1px solid #B5D4F4;}
+  .ex-tipo-tag.t-ativo{color:#BA7517;background:#FAEEDA;border:1px solid #FAC775;}
+  .ex-tipo-tag.t-none{color:var(--text3);background:transparent;border:1px solid var(--border);}
+  .card{border-left:3px solid transparent;}
+
+  /* MAIN */
+  .main{max-width:640px;margin:0 auto;padding:20px 16px 100px;display:flex;flex-direction:column;gap:10px;}
+
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .15s;}
+  .card:hover{border-color:var(--border2);}
+  .card-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
+  .card-info{flex:1;min-width:0;}
+  .card-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;}
+  .zone-tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;font-weight:500;}
+  .tipo-tag{font-family:var(--mono);font-size:10px;color:var(--text3);padding:3px 0;}
+  .hold-tag{font-family:var(--mono);font-size:10px;color:var(--text3);}
+  .card-name{font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .chevron{width:20px;height:20px;flex-shrink:0;color:var(--text3);transition:transform .22s ease;}
+  .chevron.open{transform:rotate(180deg);}
+  .card-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .card-body.open{max-height:9999px;}
+  .card-body-inner{padding:0 16px 16px;border-top:1px solid var(--border);}
+  .card-desc{font-size:13px;color:var(--text2);line-height:1.55;margin:12px 0 16px;}
+  .steps-list{display:flex;flex-direction:column;gap:12px;}
+  .step-block{display:flex;flex-direction:column;gap:6px;}
+  .step-block-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border);display:block;background:var(--surface2);}
+  .step-block-placeholder{width:100%;aspect-ratio:4/3;background:var(--surface2);border-radius:var(--radius-sm);border:1px dashed var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;font-family:var(--mono);}
+  .step-block-label{display:flex;align-items:baseline;gap:8px;}
+  .step-block-num{font-family:var(--mono);font-size:11px;color:var(--text3);flex-shrink:0;}
+  .step-block-name{font-size:13px;font-weight:500;color:var(--text2);}
+  .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);}
+  .rm-btn{font-family:var(--mono);font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;letter-spacing:.04em;}
+  .rm-btn:hover{color:#C0392B;}
+  .edit-btn{font-family:var(--mono);font-size:11px;color:var(--text2);background:none;border:1px solid var(--border2);border-radius:20px;cursor:pointer;padding:4px 12px;}
+  .edit-btn:hover{border-color:var(--text3);color:var(--text);}
+
+  /* ADD CARD */
+  .add-card{background:transparent;border:1px dashed var(--border2);border-radius:var(--radius);padding:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--text2);width:100%;transition:all .15s;margin-top:4px;}
+  .add-card:hover{background:var(--surface);border-color:var(--text3);color:var(--text);}
+  .add-icon{width:20px;height:20px;border:1.5px solid var(--text3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text3);flex-shrink:0;}
+  .empty{text-align:center;padding:40px 20px;color:var(--text3);font-size:14px;font-family:var(--mono);}
+
+  /* MODALS */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s ease;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;padding:24px 20px 44px;animation:slideUp .2s ease;}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px;}
+  .modal-title{font-size:17px;font-weight:500;color:var(--text);margin-bottom:6px;}
+  .modal-sub{font-size:13px;color:var(--text3);font-family:var(--mono);margin-bottom:20px;}
+
+  /* FORM */
+  .fgroup{margin-bottom:16px;}
+  .fgroup label{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px;}
+  .fgroup input,.fgroup select,.fgroup textarea{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;color:var(--text);outline:none;transition:border-color .15s;-webkit-appearance:none;}
+  .fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--text);}
+  .fgroup textarea{min-height:72px;resize:vertical;}
+
+  /* STEP EDITOR */
+  .steps-editor{display:flex;flex-direction:column;gap:14px;margin-bottom:10px;}
+  .step-edit-row{background:var(--surface2);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .step-edit-header{display:flex;align-items:center;justify-content:space-between;}
+  .step-edit-num-label{font-family:var(--mono);font-size:11px;color:var(--text3);}
+  .rm-step-btn{background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;line-height:1;}
+  .rm-step-btn:hover{color:#C0392B;}
+  .step-name-inp{width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--sans);font-size:13px;color:var(--text);outline:none;transition:border-color .15s;}
+  .step-name-inp:focus{border-color:var(--text);}
+  .img-upload-area{position:relative;width:100%;aspect-ratio:4/3;border:1px dashed var(--border2);border-radius:var(--radius-sm);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:border-color .15s;}
+  .img-upload-area:hover{border-color:var(--text3);}
+  .img-upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+  .img-upload-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .img-upload-label{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;}
+  .img-upload-text{font-family:var(--mono);font-size:11px;color:var(--text3);}
+  .img-upload-hint{font-family:var(--mono);font-size:10px;color:var(--text3);opacity:.65;}
+  .img-clear-btn{position:absolute;top:6px;right:6px;width:24px;height:24px;background:rgba(0,0,0,.6);border:none;border-radius:50%;color:white;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;}
+  /* CROPPER */
+  .cropper-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:fadeIn .15s ease;}
+  .cropper-header{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#F0EEE8;font-family:var(--mono);font-size:12px;}
+  .cropper-canvas-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:4/3;overflow:hidden;background:#000;touch-action:none;cursor:grab;}
+  .cropper-canvas-wrap:active{cursor:grabbing;}
+  .cropper-canvas-wrap canvas{position:absolute;top:0;left:0;}
+  .cropper-grid{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px) 0 0 / 33.333% 33.333%,
+    linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px) 0 0 / 33.333% 33.333%;}
+  .cropper-border{position:absolute;inset:0;border:2px solid rgba(255,255,255,.6);pointer-events:none;}
+  .cropper-footer{width:100%;max-width:520px;padding:12px 16px;display:flex;flex-direction:column;gap:10px;}
+  .cropper-zoom-row{display:flex;align-items:center;gap:10px;}
+  .cropper-zoom-label{font-family:var(--mono);font-size:11px;color:#908E85;white-space:nowrap;}
+  .cropper-zoom-slider{flex:1;accent-color:#F0EEE8;}
+  .cropper-actions{display:flex;gap:10px;}
+  .cropper-btn-cancel{flex:1;padding:12px;border:1px solid rgba(240,238,232,.2);border-radius:var(--radius-sm);background:transparent;font-family:var(--sans);font-size:14px;color:#908E85;cursor:pointer;}
+  .cropper-btn-confirm{flex:2;padding:12px;background:#F0EEE8;color:#1A1917;border:none;border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;}
+  .add-step-btn{font-family:var(--mono);font-size:12px;color:var(--text2);background:none;border:1px dashed var(--border2);border-radius:var(--radius-sm);cursor:pointer;padding:8px;width:100%;transition:all .15s;}
+  .add-step-btn:hover{color:var(--text);border-color:var(--text3);}
+  .modal-actions{display:flex;gap:10px;margin-top:20px;}
+  .btn-cancel{padding:12px 20px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;font-family:var(--sans);font-size:14px;color:var(--text2);cursor:pointer;}
+  .btn-save{flex:1;padding:12px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;}
+  .btn-save:disabled{opacity:.45;cursor:not-allowed;}
+
+  /* SETTINGS SECTIONS */
+  .settings-section{margin-bottom:24px;}
+  .settings-section-title{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+  .settings-row:last-child{border-bottom:none;}
+  .settings-row-label{font-size:14px;color:var(--text);}
+  .settings-row-sub{font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:2px;}
+  .settings-btn{padding:6px 14px;border:1px solid var(--border2);border-radius:20px;background:transparent;font-family:var(--mono);font-size:11px;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .15s;}
+  .settings-btn:hover{border-color:var(--text3);color:var(--text);}
+  .settings-btn.active{background:var(--amber-bg);color:var(--amber);border-color:var(--amber);}
+  .settings-btn.danger:hover{background:#FCEBEB;color:#C0392B;border-color:#C0392B;}
+
+  /* PIN */
+  .pin-display{display:flex;gap:10px;justify-content:center;margin:20px 0 8px;}
+  .pin-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;transition:background .15s;}
+  .pin-dot.filled{background:var(--text);border-color:var(--text);}
+  .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  .pin-key{padding:16px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;font-family:var(--mono);font-size:18px;color:var(--text);cursor:pointer;text-align:center;transition:all .12s;}
+  .pin-key:hover{background:var(--surface2);}
+  .pin-key:active{transform:scale(.95);}
+  .pin-error{text-align:center;font-family:var(--mono);font-size:12px;color:#C0392B;margin-top:8px;min-height:18px;}
+  .pin-hint{text-align:center;font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:6px;}
+
+  /* ZONE EDITOR */
+  .regiao-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+  .zone-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface2);border-radius:var(--radius-sm);}
+  .zone-color-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  .zone-row-info{flex:1;min-width:0;}
+  .zone-row-label{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .zone-row-tipo{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:1px;}
+  .zone-row-count{font-family:var(--mono);font-size:11px;color:var(--text3);flex-shrink:0;}
+  .zone-edit-btn{background:none;border:1px solid var(--border2);border-radius:20px;cursor:pointer;color:var(--text3);font-size:11px;font-family:var(--mono);padding:3px 9px;white-space:nowrap;}
+  .zone-edit-btn:hover{color:var(--text);border-color:var(--text3);}
+  .zone-rm-btn{background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:0 2px;flex-shrink:0;}
+  .zone-rm-btn:hover{color:#C0392B;}
+  .zone-add-row{display:flex;gap:8px;}
+  .zone-add-row input{flex:1;padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--sans);font-size:13px;color:var(--text);outline:none;}
+  .zone-add-row input:focus{border-color:var(--text);}
+  .zone-add-row select{padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--sans);font-size:13px;color:var(--text);outline:none;-webkit-appearance:none;}
+  .zone-add-btn{padding:9px 16px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:var(--sans);font-size:13px;cursor:pointer;white-space:nowrap;}
+
+  /* SYNC */
+  .sync-code-box{background:var(--surface2);border-radius:var(--radius-sm);padding:14px 16px;font-family:var(--mono);font-size:13px;color:var(--text);word-break:break-all;line-height:1.6;margin:10px 0;border:1px solid var(--border2);}
+  .copy-btn{width:100%;padding:10px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;font-family:var(--mono);font-size:12px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .copy-btn:hover{background:var(--surface2);}
+  .divider{border:none;border-top:1px solid var(--border);margin:20px 0;}
+  .import-row{display:flex;gap:8px;}
+  .import-row input{flex:1;min-width:0;padding:10px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--mono);font-size:12px;color:var(--text);outline:none;}
+  .import-row input:focus{border-color:var(--text);}
+  .btn-import{padding:10px 16px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:var(--sans);font-size:14px;cursor:pointer;}
+  .sync-msg{font-size:13px;margin-top:10px;font-family:var(--mono);color:var(--text2);}
+  .sync-msg.ok{color:var(--green);}
+  .sync-msg.err{color:#C0392B;}
+  .backup-row{display:flex;gap:8px;}
+  .backup-row button{flex:1;padding:10px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;font-family:var(--mono);font-size:12px;color:var(--text2);cursor:pointer;transition:all .15s;}
+  .backup-row button:hover{background:var(--surface2);color:var(--text);}
+  .backup-note{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:8px;line-height:1.6;}
+  .sync-section-label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:8px;}
+
+  /* LOADING */
+  .loading-screen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .3s,visibility .3s;}
+  .loading-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .loading-name{font-family:var(--sans);font-size:24px;font-weight:500;color:var(--text);}
+  .loading-sub{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;}
+  .loading-dots{display:flex;gap:6px;}
+  .loading-dot{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:ldot 1.2s ease-in-out infinite;}
+  .loading-dot:nth-child(2){animation-delay:.2s;}
+  .loading-dot:nth-child(3){animation-delay:.4s;}
+  @keyframes ldot{0%,80%,100%{transform:scale(0.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+  /* ONBOARDING */
+  .ob-screen{position:fixed;inset:0;background:var(--bg);z-index:998;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;transition:opacity .4s,visibility .4s;}
+  .ob-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .ob-wolf{font-size:56px;margin-bottom:4px;line-height:1;}
+  .ob-title{font-family:var(--sans);font-size:28px;font-weight:500;color:var(--text);text-align:center;line-height:1.15;margin-bottom:6px;}
+  .ob-motto{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text3);text-align:center;margin-bottom:40px;}
+  .ob-cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px;}
+  .ob-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .18s;text-align:left;width:100%;}
+  .ob-card:hover{border-color:var(--text);transform:translateY(-2px);}
+  .ob-card:active{transform:translateY(0);}
+  .ob-card-icon{font-size:22px;margin-bottom:10px;}
+  .ob-card-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:4px;}
+  .ob-card-sub{font-size:13px;color:var(--text2);line-height:1.5;}
+  .ob-card.primary{border-color:var(--text);background:var(--text);}
+  .ob-card.primary .ob-card-title{color:var(--accent-text);}
+  .ob-card.primary .ob-card-sub{color:rgba(240,238,232,.55);}
+  .ob-card.primary:hover{border-color:var(--text);transform:translateY(-2px);}
+  /* Step 2 — sync code input */
+  .ob-back{background:none;border:none;font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;margin-top:20px;text-decoration:underline;}
+  .ob-back:hover{color:var(--text);}
+  .ob-input-wrap{width:100%;max-width:380px;margin-bottom:10px;}
+  .ob-input{width:100%;padding:14px 16px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--mono);font-size:13px;color:var(--text);outline:none;transition:border-color .15s;text-align:center;}
+  .ob-input:focus{border-color:var(--text);}
+  .ob-cta{width:100%;max-width:380px;padding:14px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;transition:opacity .15s;}
+  .ob-cta:disabled{opacity:.35;cursor:not-allowed;}
+  .ob-msg{font-family:var(--mono);font-size:12px;margin-top:8px;min-height:18px;text-align:center;}
+  .ob-msg.err{color:#C0392B;}
+  .ob-msg.ok{color:var(--green);}
+  .ob-step{opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;}
+  .ob-step.visible{opacity:1;transform:none;}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--accent-text);font-family:var(--mono);font-size:12px;padding:8px 18px;border-radius:20px;z-index:300;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none;white-space:nowrap;}
+  .toast.show{opacity:1;visibility:visible;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="app-label" id="app-label">Atleta</div>
+      <div class="app-name">Be Wolf</div>
+    </div>
+    <div class="topbar-right">
+      <span class="count-pill" id="count-pill">—</span>
+      <button class="icon-btn" onclick="openSyncModal()">
+        <span class="sync-dot" id="sync-dot"></span>sync
+      </button>
+      <button class="icon-btn" onclick="openSettingsModal()">Definições</button>
+    </div>
+  </div>
+  <div class="motto-bar"><span class="motto">In a World of Sheep, Become a Wolf</span></div>
+</div>
+
+<div class="filter-wrap" id="filter-wrap" style="visibility:hidden">
+  <div class="tipo-row" id="tipo-filters"></div>
+  <div class="filter-row" id="filters"></div>
+</div>
+<div class="loading-screen" id="loading-screen">
+  <div class="loading-name">Be Wolf</div>
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+  <div class="loading-sub">A carregar</div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="ob-screen hidden" id="ob-screen">
+  <!-- Step 1: welcome -->
+  <div id="ob-step-1" class="ob-step" style="width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center">
+    <div class="ob-wolf">🐺</div>
+    <div class="ob-title">Be Wolf</div>
+    <div class="ob-motto">In a World of Sheep, Become a Wolf</div>
+    <div class="ob-cards">
+      <button class="ob-card primary" onclick="obNewUser()">
+        <div class="ob-card-icon" style="filter:invert(1) brightness(2)">⚡</div>
+        <div class="ob-card-title">Começar do zero</div>
+        <div class="ob-card-sub">Cria a tua biblioteca de exercícios e alongamentos de raiz</div>
+      </button>
+      <button class="ob-card" onclick="obShowSyncStep()">
+        <div class="ob-card-icon">🔗</div>
+        <div class="ob-card-title">Já tenho um código</div>
+        <div class="ob-card-sub">Liga este dispositivo a uma biblioteca existente</div>
+      </button>
+    </div>
+  </div>
+  <!-- Step 2: sync code -->
+  <div id="ob-step-2" class="ob-step" style="width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;display:none">
+    <div class="ob-wolf" style="font-size:36px;margin-bottom:12px">🔗</div>
+    <div class="ob-title" style="font-size:22px;margin-bottom:6px">Cola o teu código</div>
+    <div class="ob-motto" style="font-size:14px;margin-bottom:28px">Encontras-o em Sync no dispositivo principal</div>
+    <div class="ob-input-wrap">
+      <input class="ob-input" id="ob-code-inp" type="text" placeholder="mob_xxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false" oninput="obCodeChanged(this)" />
+    </div>
+    <button class="ob-cta" id="ob-cta-btn" onclick="obImportCode()" disabled>Entrar</button>
+    <div class="ob-msg" id="ob-msg"></div>
+    <button class="ob-back" onclick="obGoBack()">← voltar</button>
+  </div>
+</div>
+
+<div class="main" id="main"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL="https://ppxktcsdlbzbbrecyzjq.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBweGt0Y3NkbGJ6YmJyZWN5empxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2OTY3ODcsImV4cCI6MjA4OTI3Mjc4N30.25WZn7bnLEDAmFET5mDhu-Okv1Z7QVJWGUceD65-BLw";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const ADMIN_PIN="1076";
+const TIPO_OPTS=["Alongamentos","Exercícios","Alongamentos Ativos"];
+const ZONE_PALETTE=[
+  {color:"#0C447C",bg:"#E6F1FB"},{color:"#085041",bg:"#E1F5EE"},{color:"#712B13",bg:"#FAECE7"},
+  {color:"#633806",bg:"#FAEEDA"},{color:"#72243E",bg:"#FBEAF0"},{color:"#3C3489",bg:"#EEEDFE"},
+  {color:"#27500A",bg:"#EAF3DE"},{color:"#444441",bg:"#F1EFE8"},{color:"#A32D2D",bg:"#FCEBEB"},
+];
+const DEFAULT_ZONES=[
+  {key:"quadriceps",label:"Quadríceps",tipo:"Ambos",color:"#0C447C",bg:"#E6F1FB"},
+  {key:"isquiotibiais",label:"Isquiotibiais",tipo:"Ambos",color:"#085041",bg:"#E1F5EE"},
+  {key:"cadeiras",label:"Cadeiras / Glúteos",tipo:"Ambos",color:"#712B13",bg:"#FAECE7"},
+  {key:"lombar",label:"Lombar",tipo:"Ambos",color:"#633806",bg:"#FAEEDA"},
+  {key:"tornozelo",label:"Tornozelo / Pé",tipo:"Ambos",color:"#72243E",bg:"#FBEAF0"},
+  {key:"iliopsoas",label:"Hip Flexors",tipo:"Alongamento",color:"#3C3489",bg:"#EEEDFE"},
+  {key:"geral",label:"Full body",tipo:"Ambos",color:"#27500A",bg:"#EAF3DE"},
+];
+const EXAMPLES_BY_TIPO=[
+  {id:1,name:"Pigeon Pose (exemplo)",zone:"cadeiras",tipo:"Alongamentos",desc:"Exemplo de alongamento. Edita em modo admin para adicionar fotos e texto.",hold:"45-60 seg / lado",steps:[{label:"Posição de prancha",img:""},{label:"Avança o joelho para a frente",img:""},{label:"Baixa o tronco progressivamente",img:""}]},
+  {id:2,name:"Agachamento (exemplo)",zone:"quadriceps",tipo:"Exercícios",desc:"Exemplo de exercício. Edita em modo admin para adicionar fotos e texto.",hold:"3 séries × 12 reps",steps:[{label:"Posição inicial — pés à largura dos ombros",img:""},{label:"Baixa controlando os joelhos",img:""},{label:"Sobe até à posição inicial",img:""}]},
+  {id:3,name:"Hip 90/90 Activo (exemplo)",zone:"cadeiras",tipo:"Alongamentos Ativos",desc:"Exemplo de alongamento activo. Edita em modo admin para adicionar fotos e texto.",hold:"5 reps / lado",steps:[{label:"Senta no chão em posição 90/90",img:""},{label:"Roda activamente a anca para a frente",img:""},{label:"Mantém 3 segundos e regressa",img:""}]}
+];
+const EXAMPLE=EXAMPLES_BY_TIPO[0];
+
+function genId(){return"mob_"+Math.random().toString(36).slice(2,9)+Math.random().toString(36).slice(2,9);}
+let userId=localStorage.getItem("mob_user_id")||(()=>{const id=genId();localStorage.setItem("mob_user_id",id);return id;})();
+let state={exercises:[],zones:JSON.parse(JSON.stringify(DEFAULT_ZONES)),activeZones:new Set(),activeTipos:new Set(),nextId:10};
+let openCards=new Set(),syncTimer=null,isAdmin=false,pinBuffer="";
+
+function zm(){const m={};state.zones.forEach(z=>m[z.key]=z);return m;}
+function dot(s){const d=document.getElementById("sync-dot");if(d)d.className="sync-dot "+s;}
+function showToast(msg,dur=2000){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),dur);}
+
+function saveLocal(){try{localStorage.setItem("mob_v2",JSON.stringify({exercises:state.exercises,zones:state.zones,nextId:state.nextId}));}catch(e){}}
+function loadLocal(){
+  try{
+    const r=localStorage.getItem("mob_v2");
+    if(r){const d=JSON.parse(r);state.exercises=d.exercises||[];state.zones=d.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));state.nextId=d.nextId||10;}
+    else{state.exercises=[JSON.parse(JSON.stringify(EXAMPLE))];state.zones=JSON.parse(JSON.stringify(DEFAULT_ZONES));}
+  }catch(e){state.exercises=[JSON.parse(JSON.stringify(EXAMPLE))];state.zones=JSON.parse(JSON.stringify(DEFAULT_ZONES));}
+}
+
+async function loadFromCloud(){
+  dot("syncing");
+  try{
+    const{data,error}=await sb.from("mobility_data").select("*").eq("user_id",userId).single();
+    if(error&&error.code!=="PGRST116")throw error;
+    if(data){
+      state.exercises=data.exercises||[];
+      state.zones=data.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));
+      state.nextId=data.next_id||10;
+      saveLocal();
+      dot("synced");
+      render();
+      document.getElementById("loading-screen")?.classList.add("hidden");
+    } else {
+      // Brand new user — no cloud record
+      dot("synced");
+      document.getElementById("loading-screen")?.classList.add("hidden");
+      showOnboarding();
+    }
+  }catch(e){
+    // Offline or error — check local
+    const hasLocal=!!localStorage.getItem("mob_v2");
+    if(hasLocal){loadLocal();dot("error");render();document.getElementById("loading-screen")?.classList.add("hidden");}
+    else{dot("error");document.getElementById("loading-screen")?.classList.add("hidden");showOnboarding();}
+  }
+}
+// ── ONBOARDING ───────────────────────────────────────────
+function showOnboarding(){
+  const ob=document.getElementById("ob-screen");
+  if(!ob)return;
+  ob.classList.remove("hidden");
+  setTimeout(()=>{
+    const s1=document.getElementById("ob-step-1");
+    if(s1){s1.style.display="flex";s1.style.flexDirection="column";s1.style.alignItems="center";}
+    setTimeout(()=>s1?.classList.add("visible"),30);
+  },80);
+}
+
+function hideOnboarding(){
+  const ob=document.getElementById("ob-screen");
+  if(ob)ob.classList.add("hidden");
+}
+
+function obNewUser(){
+  // Start fresh with example exercises
+  state.exercises=EXAMPLES_BY_TIPO.map((ex,i)=>({...ex,id:i+1}));
+  state.zones=JSON.parse(JSON.stringify(DEFAULT_ZONES));
+  state.nextId=EXAMPLES_BY_TIPO.length+1;
+  state.activeZones=new Set();state.activeTipos=new Set();
+  pushToCloud().then(()=>{
+    hideOnboarding();
+    render();
+    showToast("Bem-vindo ao Be Wolf 🐺",3000);
+  });
+}
+
+function obShowSyncStep(){
+  const s1=document.getElementById("ob-step-1");
+  const s2=document.getElementById("ob-step-2");
+  if(s1){s1.classList.remove("visible");setTimeout(()=>{s1.style.display="none";if(s2){s2.style.display="flex";s2.style.flexDirection="column";s2.style.alignItems="center";setTimeout(()=>s2.classList.add("visible"),30);}},250);}
+}
+
+function obGoBack(){
+  const s1=document.getElementById("ob-step-1");
+  const s2=document.getElementById("ob-step-2");
+  if(s2){s2.classList.remove("visible");setTimeout(()=>{s2.style.display="none";if(s1){s1.style.display="flex";s1.style.flexDirection="column";s1.style.alignItems="center";setTimeout(()=>s1.classList.add("visible"),30);}},250);}
+}
+
+function obCodeChanged(inp){
+  const btn=document.getElementById("ob-cta-btn");
+  if(btn)btn.disabled=inp.value.trim().length<6;
+}
+
+async function obImportCode(){
+  const val=document.getElementById("ob-code-inp")?.value.trim()||"";
+  const msg=document.getElementById("ob-msg");
+  const btn=document.getElementById("ob-cta-btn");
+  if(!val)return;
+  if(msg){msg.textContent="A verificar...";msg.className="ob-msg";}
+  if(btn)btn.disabled=true;
+  try{
+    const{data,error}=await sb.from("mobility_data").select("*").eq("user_id",val).single();
+    if(error||!data){
+      if(msg){msg.textContent="Código não encontrado. Verifica e tenta novamente.";msg.className="ob-msg err";}
+      if(btn)btn.disabled=false;
+      return;
+    }
+    userId=val;localStorage.setItem("mob_user_id",val);
+    state.exercises=data.exercises||[];
+    state.zones=data.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));
+    state.nextId=data.next_id||10;
+    state.activeZones=new Set();state.activeTipos=new Set();
+    saveLocal();dot("synced");
+    if(msg){msg.textContent="Código verificado!";msg.className="ob-msg ok";}
+    setTimeout(()=>{hideOnboarding();render();showToast("Bem-vindo de volta 🐺",2500);},700);
+  }catch(e){
+    if(msg){msg.textContent="Erro de ligação. Tenta novamente.";msg.className="ob-msg err";}
+    if(btn)btn.disabled=false;
+  }
+}
+
+async function pushToCloud(){
+  dot("syncing");
+  try{
+    const{error}=await sb.from("mobility_data").upsert({user_id:userId,exercises:state.exercises,zones:state.zones,next_id:state.nextId,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+    if(error)throw error;dot("synced");
+  }catch(e){dot("error");showToast("Erro ao guardar");}
+}
+function scheduleSave(){saveLocal();clearTimeout(syncTimer);syncTimer=setTimeout(()=>pushToCloud().then(()=>showToast("Guardado")),900);}
+
+async function switchUser(newId){
+  const id=newId.trim();if(!id||id===userId)return{ok:false,msg:"Código inválido ou igual ao atual."};
+  dot("syncing");
+  try{
+    const{data,error}=await sb.from("mobility_data").select("*").eq("user_id",id).single();
+    if(error||!data)return{ok:false,msg:"Código não encontrado."};
+    userId=id;localStorage.setItem("mob_user_id",id);
+    state.exercises=data.exercises||[];state.zones=data.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));state.nextId=data.next_id||10;
+    saveLocal();dot("synced");render();return{ok:true,msg:"Sincronizado! "+state.exercises.length+" exercícios."};
+  }catch(e){dot("error");return{ok:false,msg:"Erro de ligação."};}
+}
+
+function exportBackup(){
+  const b={version:1,exported_at:new Date().toISOString(),exercises:state.exercises,zones:state.zones,nextId:state.nextId};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download=`bewolf-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("Backup exportado");
+}
+function importBackup(){
+  const inp=document.createElement("input");inp.type="file";inp.accept=".json";
+  inp.onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const data=JSON.parse(await file.text());
+      if(!data.exercises||!Array.isArray(data.exercises))throw new Error();
+      if(!confirm(`Importar ${data.exercises.length} exercícios? Os dados atuais serão substituídos.`))return;
+      state.exercises=data.exercises;state.zones=data.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));state.nextId=data.nextId||10;
+      scheduleSave();render();showToast(`${data.exercises.length} exercícios importados`,3000);
+    }catch(err){alert("Ficheiro inválido ou corrompido.");}
+  };inp.click();
+}
+
+// ── IMAGE CROPPER ─────────────────────────────────────────
+let _cropCallback=null;
+let _cropImg=null;
+let _cropState={scale:1,minScale:1,maxScale:4,ox:0,oy:0};
+let _cropCanvas=null,_cropCtx=null,_cropWrap=null;
+
+function openCropper(imageSrc, onConfirm){
+  _cropCallback=onConfirm;
+  document.getElementById("cropper-overlay")?.remove();
+  const ov=document.createElement("div");
+  ov.className="cropper-overlay";ov.id="cropper-overlay";
+
+  ov.innerHTML=`
+    <div class="cropper-header">
+      <span>Ajusta a imagem — 4:3</span>
+      <span style="color:#5A5850">arrasta · pinça para zoom</span>
+    </div>
+    <div class="cropper-canvas-wrap" id="crop-wrap">
+      <canvas id="crop-canvas"></canvas>
+      <div class="cropper-grid"></div>
+      <div class="cropper-border"></div>
+    </div>
+    <div class="cropper-footer">
+      <div class="cropper-zoom-row">
+        <span class="cropper-zoom-label">zoom</span>
+        <input type="range" class="cropper-zoom-slider" id="crop-zoom-slider" min="100" max="400" value="100" step="1" oninput="setCropZoomFromSlider(this.value)" />
+      </div>
+      <div class="cropper-actions">
+        <button class="cropper-btn-cancel" onclick="closeCropper()">Cancelar</button>
+        <button class="cropper-btn-confirm" onclick="confirmCrop()">Usar esta área</button>
+      </div>
+    </div>`;
+  document.body.appendChild(ov);
+
+  _cropImg=new Image();
+  _cropImg.onload=()=>{
+    _cropWrap=document.getElementById("crop-wrap");
+    _cropCanvas=document.getElementById("crop-canvas");
+    const ww=_cropWrap.clientWidth, wh=_cropWrap.clientHeight;
+    _cropCanvas.width=ww; _cropCanvas.height=wh;
+    // fit image so shorter side fills the frame
+    const scaleW=ww/_cropImg.width, scaleH=wh/_cropImg.height;
+    const baseScale=Math.max(scaleW,scaleH);
+    _cropState={
+      scale:baseScale, minScale:baseScale, maxScale:baseScale*4,
+      ox:(ww-_cropImg.width*baseScale)/2,
+      oy:(wh-_cropImg.height*baseScale)/2
+    };
+    _cropDraw();
+    _attachCropEvents();
+  };
+  _cropImg.src=imageSrc;
+}
+
+function _cropDraw(){
+  if(!_cropCanvas||!_cropImg)return;
+  const w=_cropCanvas.width,h=_cropCanvas.height;
+  const ctx=_cropCanvas.getContext("2d");
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(_cropImg,_cropState.ox,_cropState.oy,_cropImg.width*_cropState.scale,_cropImg.height*_cropState.scale);
+}
+
+function _clampCrop(){
+  const s=_cropState;
+  const iw=_cropImg.width*s.scale, ih=_cropImg.height*s.scale;
+  const ww=_cropCanvas.width, wh=_cropCanvas.height;
+  if(iw>=ww){s.ox=Math.min(0,Math.max(ww-iw,s.ox));}else{s.ox=(ww-iw)/2;}
+  if(ih>=wh){s.oy=Math.min(0,Math.max(wh-ih,s.oy));}else{s.oy=(wh-ih)/2;}
+}
+
+function setCropZoomFromSlider(val){
+  if(!_cropImg||!_cropCanvas)return;
+  const ww=_cropCanvas.width,wh=_cropCanvas.height;
+  const cx=ww/2,cy=wh/2;
+  const newScale=_cropState.minScale*(val/100);
+  const factor=newScale/_cropState.scale;
+  _cropState.ox=cx-(cx-_cropState.ox)*factor;
+  _cropState.oy=cy-(cy-_cropState.oy)*factor;
+  _cropState.scale=newScale;
+  _clampCrop();_cropDraw();
+}
+
+function _attachCropEvents(){
+  const wrap=document.getElementById("crop-wrap");
+  // Mouse drag
+  let dragging=false,lastX=0,lastY=0;
+  wrap.addEventListener("mousedown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;});
+  window.addEventListener("mousemove",e=>{
+    if(!dragging)return;
+    _cropState.ox+=e.clientX-lastX;_cropState.oy+=e.clientY-lastY;
+    lastX=e.clientX;lastY=e.clientY;_clampCrop();_cropDraw();
+  });
+  window.addEventListener("mouseup",()=>dragging=false);
+  // Mouse wheel zoom
+  wrap.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const rect=wrap.getBoundingClientRect();
+    const cx=e.clientX-rect.left,cy=e.clientY-rect.top;
+    const delta=e.deltaY<0?1.08:0.93;
+    const newScale=Math.min(_cropState.maxScale,Math.max(_cropState.minScale,_cropState.scale*delta));
+    const factor=newScale/_cropState.scale;
+    _cropState.ox=cx-(cx-_cropState.ox)*factor;
+    _cropState.oy=cy-(cy-_cropState.oy)*factor;
+    _cropState.scale=newScale;
+    const pct=Math.round((_cropState.scale/_cropState.minScale)*100);
+    const sl=document.getElementById("crop-zoom-slider");if(sl)sl.value=pct;
+    _clampCrop();_cropDraw();
+  },{passive:false});
+  // Touch drag + pinch
+  let lastTouches=[];
+  wrap.addEventListener("touchstart",e=>{lastTouches=Array.from(e.touches);},{passive:true});
+  wrap.addEventListener("touchmove",e=>{
+    e.preventDefault();
+    const touches=Array.from(e.touches);
+    if(touches.length===1&&lastTouches.length===1){
+      _cropState.ox+=touches[0].clientX-lastTouches[0].clientX;
+      _cropState.oy+=touches[0].clientY-lastTouches[0].clientY;
+    } else if(touches.length===2&&lastTouches.length===2){
+      const d0=Math.hypot(lastTouches[0].clientX-lastTouches[1].clientX,lastTouches[0].clientY-lastTouches[1].clientY);
+      const d1=Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+      const factor=d1/d0;
+      const cx=(touches[0].clientX+touches[1].clientX)/2-_cropWrap.getBoundingClientRect().left;
+      const cy=(touches[0].clientY+touches[1].clientY)/2-_cropWrap.getBoundingClientRect().top;
+      const newScale=Math.min(_cropState.maxScale,Math.max(_cropState.minScale,_cropState.scale*factor));
+      const sf=newScale/_cropState.scale;
+      _cropState.ox=cx-(cx-_cropState.ox)*sf;
+      _cropState.oy=cy-(cy-_cropState.oy)*sf;
+      _cropState.scale=newScale;
+      const pct=Math.round((_cropState.scale/_cropState.minScale)*100);
+      const sl=document.getElementById("crop-zoom-slider");if(sl)sl.value=pct;
+    }
+    lastTouches=touches;_clampCrop();_cropDraw();
+  },{passive:false});
+}
+
+function closeCropper(){document.getElementById("cropper-overlay")?.remove();_cropCallback=null;}
+
+function confirmCrop(){
+  if(!_cropCanvas||!_cropCallback)return;
+  // Export the visible canvas area at 960x720
+  const out=document.createElement("canvas");out.width=960;out.height=720;
+  const octx=out.getContext("2d");
+  const sw=_cropCanvas.width,sh=_cropCanvas.height;
+  octx.drawImage(_cropCanvas,0,0,sw,sh,0,0,960,720);
+  const dataUrl=out.toDataURL("image/jpeg",0.82);
+  const cb=_cropCallback;
+  closeCropper();
+  cb(dataUrl);
+}
+
+function loadImageForCrop(file){
+  return new Promise(resolve=>{
+    const reader=new FileReader();
+    reader.onload=e=>resolve(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── ADMIN ──────────────────────────────────────────────────
+function updateAdminUI(){
+  const lbl=document.getElementById("app-label");
+  if(lbl){lbl.textContent=isAdmin?"Admin":"Atleta";lbl.className=isAdmin?"app-label admin-mode":"app-label";}
+  render();
+}
+function openPinModal(onSuccess){
+  document.getElementById("pin-modal")?.remove();
+  pinBuffer="";
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="pin-modal";
+  ov.innerHTML=`<div class="modal" style="max-width:360px;padding-bottom:32px">
+    <div class="modal-handle"></div>
+    <div class="modal-title" style="text-align:center">Modo admin</div>
+    <div class="modal-sub" style="text-align:center">Introduz o PIN</div>
+    <div class="pin-display" id="pin-display">${Array.from({length:4}).map(()=>`<div class="pin-dot"></div>`).join("")}</div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-pad">${[1,2,3,4,5,6,7,8,9,"","0","⌫"].map(k=>`<button class="pin-key" onclick="pinKey('${k}')">${k}</button>`).join("")}</div>
+    <div class="pin-hint"><span style="cursor:pointer;text-decoration:underline" onclick="document.getElementById('pin-modal').remove()">cancelar</span></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov._onSuccess=onSuccess;
+}
+function pinKey(k){
+  if(k==="⌫")pinBuffer=pinBuffer.slice(0,-1);
+  else if(k!==""&&pinBuffer.length<4)pinBuffer+=k;
+  const dots=document.querySelectorAll(".pin-dot");
+  dots.forEach((d,i)=>d.classList.toggle("filled",i<pinBuffer.length));
+  if(pinBuffer.length===4){
+    if(pinBuffer===ADMIN_PIN){
+      isAdmin=true;
+      const ov=document.getElementById("pin-modal");
+      const cb=ov?._onSuccess;
+      ov?.remove();
+      updateAdminUI();showToast("Modo admin activado");
+      if(cb)cb();
+    }else{
+      document.getElementById("pin-error").textContent="PIN incorreto";
+      pinBuffer="";
+      setTimeout(()=>{dots.forEach(d=>d.classList.remove("filled"));document.getElementById("pin-error").textContent="";},800);
+    }
+  }
+}
+
+// ── SETTINGS MODAL ────────────────────────────────────────
+function openSettingsModal(){
+  document.getElementById("settings-modal")?.remove();
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="settings-modal";
+  ov.addEventListener("click",e=>{if(e.target===ov)ov.remove();});
+  ov.innerHTML=`<div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Settings</div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Modo admin</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Edição de conteúdo</div>
+          <div class="settings-row-sub">Permite criar, editar e eliminar exercícios e zonas</div>
+        </div>
+        <button class="settings-btn ${isAdmin?"active":""}" id="admin-toggle-btn" onclick="toggleAdminFromSettings()">${isAdmin?"Activo — desactivar":"Activar"}</button>
+      </div>
+    </div>
+
+    <div class="settings-section" id="admin-section" style="${isAdmin?"":"display:none"}">
+      <div class="settings-section-title">Regiões e categorias</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Gerir regiões</div>
+          <div class="settings-row-sub">Criar, editar e remover regiões</div>
+        </div>
+        <button class="settings-btn" onclick="document.getElementById('settings-modal').remove();openZonesModal()">Abrir</button>
+      </div>
+    </div>
+
+    <div class="settings-section" id="backup-section" style="${isAdmin?"":"display:none"}">
+      <div class="settings-section-title">Backup</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Exportar cópia de segurança</div>
+          <div class="settings-row-sub">Guarda todos os exercícios e imagens</div>
+        </div>
+        <button class="settings-btn" onclick="exportBackup()">Exportar</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Importar cópia de segurança</div>
+          <div class="settings-row-sub">Substitui os dados actuais</div>
+        </div>
+        <button class="settings-btn danger" onclick="importBackup()">Importar</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" style="width:100%" onclick="document.getElementById('settings-modal').remove()">Fechar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+}
+
+function toggleAdminFromSettings(){
+  if(isAdmin){
+    isAdmin=false;updateAdminUI();showToast("Modo admin desactivado");
+    document.getElementById("settings-modal")?.remove();
+    openSettingsModal();
+  }else{
+    openPinModal(()=>{
+      document.getElementById("settings-modal")?.remove();
+      openSettingsModal();
+    });
+  }
+}
+
+// ── ZONES MODAL ──────────────────────────────────────────
+function openZonesModal(){
+  document.getElementById("zones-modal")?.remove();
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="zones-modal";
+  ov.addEventListener("click",e=>{if(e.target===ov)ov.remove();});
+  ov.innerHTML=`<div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Gerir regiões</div>
+    <div class="modal-sub">Clica em "editar" para renomear ou alterar o tipo</div>
+    <div class="regiao-list" id="regiao-list"></div>
+    <div style="margin-bottom:8px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)">Nova região</div>
+    <div class="zone-add-row">
+      <input id="zone-new-name" type="text" placeholder="Nome da região" autocomplete="off" style="flex:2" />
+      <select id="zone-new-tipo">${TIPO_OPTS.map(t=>`<option>${t}</option>`).join("")}</select>
+      <button class="zone-add-btn" onclick="addZone()">Criar</button>
+    </div>
+    <div class="modal-actions" style="margin-top:20px">
+      <button class="btn-cancel" style="width:100%" onclick="document.getElementById('zones-modal').remove()">Fechar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  renderZoneList();
+  setTimeout(()=>document.getElementById("zone-new-name")?.focus(),50);
+}
+
+function renderZoneList(){
+  const el=document.getElementById("regiao-list");if(!el)return;
+  el.innerHTML=state.zones.map(z=>{
+    const count=state.exercises.filter(e=>e.zone===z.key).length;
+    return `<div class="zone-row">
+      <div class="zone-color-dot" style="background:${z.color}"></div>
+      <div class="zone-row-info">
+        <div class="zone-row-label">${z.label}</div>
+        <div class="zone-row-tipo">${z.tipo||"Ambos"}</div>
+      </div>
+      <span class="zone-row-count">${count} ex.</span>
+      <button class="zone-edit-btn" onclick="openZoneEditModal('${z.key}')">editar</button>
+      <button class="zone-rm-btn" onclick="removeZone('${z.key}')">×</button>
+    </div>`;
+  }).join("");
+}
+
+function openZoneEditModal(key){
+  const z=state.zones.find(z=>z.key===key);if(!z)return;
+  document.getElementById("zone-edit-modal")?.remove();
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="zone-edit-modal";
+  ov.addEventListener("click",e=>{if(e.target===ov)ov.remove();});
+  ov.innerHTML=`<div class="modal" style="max-width:400px">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Editar região</div>
+    <div class="fgroup"><label>Nome</label><input id="ze-name" type="text" value="${z.label}" /></div>
+    <div class="fgroup"><label>Tipo</label><select id="ze-tipo">${TIPO_OPTS.map(t=>`<option${z.tipo===t?" selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="document.getElementById('zone-edit-modal').remove()">Cancelar</button>
+      <button class="btn-save" onclick="saveZoneEdit('${key}')">Guardar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  setTimeout(()=>document.getElementById("ze-name")?.focus(),50);
+}
+
+function saveZoneEdit(key){
+  const label=document.getElementById("ze-name")?.value.trim();if(!label)return;
+  const tipo=document.getElementById("ze-tipo")?.value||"Ambos";
+  const idx=state.zones.findIndex(z=>z.key===key);
+  if(idx>=0){state.zones[idx].label=label;state.zones[idx].tipo=tipo;}
+  document.getElementById("zone-edit-modal")?.remove();
+  scheduleSave();renderZoneList();render();
+}
+
+function addZone(){
+  const inp=document.getElementById("zone-new-name");
+  const label=inp?.value.trim();if(!label)return;
+  const tipo=document.getElementById("zone-new-tipo")?.value||"Ambos";
+  const key="zone_"+label.toLowerCase().replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"")+Date.now();
+  const palette=ZONE_PALETTE[state.zones.length%ZONE_PALETTE.length];
+  state.zones.push({key,label,tipo,color:palette.color,bg:palette.bg});
+  inp.value="";
+  scheduleSave();renderZoneList();render();
+}
+
+function removeZone(key){
+  const count=state.exercises.filter(e=>e.zone===key).length;
+  if(count>0&&!confirm(`Esta região tem ${count} exercício(s). Remover mesmo assim?`))return;
+  state.zones=state.zones.filter(z=>z.key!==key);
+  if(state.filter===key)state.filter="todos";
+  scheduleSave();renderZoneList();render();
+}
+
+// ── CARDS ──────────────────────────────────────────────────
+function toggleCard(id){
+  openCards.has(id)?openCards.delete(id):openCards.add(id);
+  document.getElementById("body-"+id)?.classList.toggle("open",openCards.has(id));
+  document.getElementById("chev-"+id)?.classList.toggle("open",openCards.has(id));
+}
+function deleteEx(id){
+  if(!confirm("Remover este exercício?"))return;
+  state.exercises=state.exercises.filter(e=>e.id!==id);
+  openCards.delete(id);scheduleSave();render();
+}
+
+// ── EXERCISE MODAL ────────────────────────────────────────
+let editSteps=[],editingId=null;
+function openModal(exId){
+  document.getElementById("ex-modal")?.remove();
+  editingId=exId||null;
+  const ex=exId?state.exercises.find(e=>e.id===exId):null;
+  editSteps=ex?ex.steps.map(s=>({label:s.label,img:s.img})):[{label:"",img:""}];
+  const zoneOpts=state.zones.map(z=>`<option value="${z.key}"${ex&&ex.zone===z.key?" selected":""}>${z.label}</option>`).join("");
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="ex-modal";
+  ov.addEventListener("click",e=>{if(e.target===ov)ov.remove();});
+  ov.innerHTML=`<div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">${ex?"Editar exercício":"Novo exercício"}</div>
+    <div class="fgroup"><label>Nome</label><input id="ex-name" type="text" placeholder="Ex: Pigeon Pose" value="${ex?ex.name:""}" autocomplete="off" /></div>
+    <div class="fgroup"><label>Região</label><select id="ex-zone">${zoneOpts}</select></div>
+    <div class="fgroup"><label>Tipo</label><select id="ex-tipo">${TIPO_OPTS.map(t=>'<option value="'+t+'"'+(ex&&ex.tipo===t?' selected':'')+'>'+t+'</option>').join('')}</select></div>
+    <div class="fgroup"><label>Descrição</label><textarea id="ex-desc" placeholder="Para que serve...">${ex?ex.desc:""}</textarea></div>
+    <div class="fgroup"><label>Duração / séries</label><input id="ex-hold" type="text" placeholder="Ex: 45-60 seg / lado" value="${ex?ex.hold:""}" /></div>
+    <div class="fgroup">
+      <label>Passos</label>
+      <div class="steps-editor" id="steps-editor"></div>
+      <button class="add-step-btn" onclick="addStepRow()">+ adicionar passo</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="document.getElementById('ex-modal').remove()">Cancelar</button>
+      <button class="btn-save" id="save-btn" onclick="saveExercise()">Guardar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  renderStepRows();
+  setTimeout(()=>document.getElementById("ex-name")?.focus(),50);
+}
+
+function renderStepRows(){
+  const el=document.getElementById("steps-editor");if(!el)return;
+  el.innerHTML="";
+  editSteps.forEach((s,i)=>{
+    const row=document.createElement("div");row.className="step-edit-row";
+    row.innerHTML=`
+      <div class="step-edit-header">
+        <span class="step-edit-num-label">Passo ${i+1}</span>
+        <button class="rm-step-btn" onclick="removeStepRow(${i})">×</button>
+      </div>
+      <input type="text" class="step-name-inp" placeholder="Descrição do passo" value="${s.label}" oninput="editSteps[${i}].label=this.value" />
+      <div class="img-upload-area" onclick="triggerUpload(${i})">
+        <input type="file" accept="image/*" id="file-inp-${i}" onchange="handleFile(${i},this)" onclick="event.stopPropagation()" />
+        ${s.img
+          ?`<img src="${s.img}" /><button class="img-clear-btn" onclick="event.stopPropagation();clearImg(${i})">×</button>`
+          :`<div class="img-upload-label">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="28" height="20" rx="3"/><circle cx="11" cy="15" r="3"/><path d="M2 23l9-6 6 5 5-4 10 6"/></svg>
+              <span class="img-upload-text">toca para adicionar fotografia</span>
+              <span class="img-upload-hint">ideal: 1200×900px · proporção 4:3</span>
+            </div>`}
+      </div>`;
+    el.appendChild(row);
+  });
+}
+
+function triggerUpload(i){document.getElementById("file-inp-"+i)?.click();}
+async function handleFile(i,input){
+  const file=input.files[0];if(!file)return;
+  const btn=document.getElementById("save-btn");
+  if(btn){btn.disabled=true;btn.textContent="A carregar...";}
+  try{
+    const src=await loadImageForCrop(file);
+    if(btn){btn.disabled=false;btn.textContent="Guardar";}
+    openCropper(src,(dataUrl)=>{
+      editSteps[i].img=dataUrl;
+      renderStepRows();
+    });
+  }catch(e){
+    alert("Erro ao carregar imagem.");
+    if(btn){btn.disabled=false;btn.textContent="Guardar";}
+  }
+}
+function clearImg(i){editSteps[i].img="";renderStepRows();}
+function addStepRow(){editSteps.push({label:"",img:""});renderStepRows();}
+function removeStepRow(i){if(editSteps.length>1){editSteps.splice(i,1);renderStepRows();}}
+
+function saveExercise(){
+  const name=document.getElementById("ex-name")?.value.trim();if(!name)return;
+  const zone=document.getElementById("ex-zone")?.value||state.zones[0]?.key;
+  const tipo=document.getElementById("ex-tipo")?.value||TIPO_OPTS[0];
+  const desc=document.getElementById("ex-desc")?.value.trim()||"";
+  const hold=document.getElementById("ex-hold")?.value.trim()||"";
+  document.querySelectorAll(".step-name-inp").forEach((inp,i)=>{if(editSteps[i])editSteps[i].label=inp.value.trim();});
+  const steps=editSteps.map(s=>({label:s.label,img:s.img}));
+  if(editingId){const idx=state.exercises.findIndex(e=>e.id===editingId);if(idx>=0)state.exercises[idx]={...state.exercises[idx],name,zone,tipo,desc,hold,steps};}
+  else state.exercises.push({id:state.nextId++,name,zone,tipo,desc,hold,steps});
+  scheduleSave();document.getElementById("ex-modal")?.remove();render();
+}
+
+// ── SYNC MODAL ────────────────────────────────────────────
+function renderSyncModal(){
+  const m=document.getElementById("sync-modal-inner");if(!m)return;
+  const xIcon=`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 1l8 8M9 1l-8 8"/></svg>`;
+  m.innerHTML=`
+    <div class="modal-handle"></div>
+    <div class="modal-title">Sincronização</div>
+    <div class="sync-section-label">O teu código</div>
+    <div class="sync-code-box" id="sync-code-display">${userId}</div>
+    <button class="copy-btn" id="copy-btn" onclick="navigator.clipboard?.writeText('${userId}').then(()=>{document.getElementById('copy-btn').textContent='copiado!';setTimeout(()=>document.getElementById('copy-btn').textContent='copiar código',2000)})">copiar código</button>
+    <p style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:8px;line-height:1.5">Usa este código noutro dispositivo para aceder aos mesmos exercícios.</p>
+    <hr class="divider" />
+    <div id="sync-change-area">
+      <button class="copy-btn" onclick="startCodeChange()">alterar código</button>
+    </div>
+    <hr class="divider" />
+    <button class="btn-cancel" style="width:100%" onclick="document.getElementById('sync-modal').remove()">Fechar</button>
+  `;
+}
+
+function openSyncModal(){
+  document.getElementById("sync-modal")?.remove();
+  const ov=document.createElement("div");ov.className="modal-overlay";ov.id="sync-modal";
+  ov.addEventListener("click",e=>{if(e.target===ov)ov.remove();});
+  ov.innerHTML=`<div class="modal" id="sync-modal-inner"></div>`;
+  document.body.appendChild(ov);
+  renderSyncModal();
+}
+
+function startCodeChange(){
+  showCodeOptions();
+}
+
+function showCodeOptions(){
+  const area=document.getElementById("sync-change-area");if(!area)return;
+  area.innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="copy-btn" style="text-align:left" onclick="showNewCodeFlow()">
+        <span style="font-weight:500;color:var(--text)">Gerar novo código</span><br>
+        <span style="font-size:11px;color:var(--text3)">Cria um código novo para este dispositivo</span>
+      </button>
+      <button class="copy-btn" style="text-align:left" onclick="showUseExistingFlow()">
+        <span style="font-weight:500;color:var(--text)">Usar código existente</span><br>
+        <span style="font-size:11px;color:var(--text3)">Liga este dispositivo a outro código já existente</span>
+      </button>
+    </div>
+    <div style="text-align:center;margin-top:12px"><span style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;text-decoration:underline" onclick="renderSyncModal()">cancelar</span></div>
+  `;
+}
+
+function showNewCodeFlow(){
+  const area=document.getElementById("sync-change-area");if(!area)return;
+  const autoId=genId();
+  area.innerHTML=`
+    <div class="sync-section-label">Novo código</div>
+    <div style="display:flex;gap:6px;margin-bottom:4px">
+      <input id="new-code-inp" type="text" placeholder="bewolf-share-..." autocomplete="off" spellcheck="false"
+        style="flex:1;padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:var(--mono);font-size:12px;color:var(--text);outline:none;"
+        value="${autoId}" oninput="validateNewCodeInp(this)" />
+      <button class="settings-btn" onclick="document.getElementById('new-code-inp').value='${autoId}';validateNewCodeInp(document.getElementById('new-code-inp'))">gerar</button>
+    </div>
+    <div id="new-code-hint" style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:14px;min-height:14px"></div>
+    <div style="font-family:var(--mono);font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.6">O que fazer com os exercícios actuais?</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="copy-btn" id="btn-keep" style="text-align:left" onclick="confirmNewCode('keep')">
+        <span style="font-weight:500;color:var(--text)">Manter os exercícios actuais</span><br>
+        <span style="font-size:11px;color:var(--text3)">O novo código fica com os teus dados</span>
+      </button>
+      <button class="copy-btn" id="btn-fresh" style="text-align:left;border-color:#C0392B" onclick="confirmNewCode('fresh')">
+        <span style="font-weight:500;color:#C0392B">Começar do zero</span><br>
+        <span style="font-size:11px;color:var(--text3)">Novo código com apenas 1 exemplo por tipo</span>
+      </button>
+    </div>
+    <div style="text-align:center;margin-top:12px"><span style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;text-decoration:underline" onclick="showCodeOptions()">voltar</span></div>
+  `;
+}
+
+function validateNewCodeInp(inp){
+  const val=inp.value.trim();
+  const hint=document.getElementById("new-code-hint");
+  const btnKeep=document.getElementById("btn-keep");
+  const btnFresh=document.getElementById("btn-fresh");
+  const ok=val.length>=4;
+  if(hint){hint.textContent=ok?"":"Mínimo 4 caracteres";}
+  if(btnKeep){btnKeep.disabled=!ok;btnKeep.style.opacity=ok?1:0.4;}
+  if(btnFresh){btnFresh.disabled=!ok;btnFresh.style.opacity=ok?1:0.4;}
+}
+
+function confirmNewCode(mode){
+  const inp=document.getElementById("new-code-inp");
+  const newId=inp?.value.trim();
+  if(!newId||newId.length<4)return;
+  if(mode==="fresh"){confirmFresh(newId);}
+  else{applyNewCode(newId,"keep");}
+}
+
+function showUseExistingFlow(){
+  const area=document.getElementById("sync-change-area");if(!area)return;
+  area.innerHTML=`
+    <div class="sync-section-label">Código existente</div>
+    <div class="import-row" style="margin-bottom:12px">
+      <input id="ext-code-inp" type="text" placeholder="Cola o código aqui" autocomplete="off" spellcheck="false" />
+      <button class="btn-import" onclick="verifyExternalCode()">Verificar</button>
+    </div>
+    <div id="ext-code-msg" class="sync-msg"></div>
+    <div style="text-align:center;margin-top:12px"><span style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;text-decoration:underline" onclick="showCodeOptions()">voltar</span></div>
+  `;
+}
+
+async function verifyExternalCode(){
+  const val=document.getElementById("ext-code-inp")?.value.trim()||"";
+  const msg=document.getElementById("ext-code-msg");
+  if(!val){if(msg){msg.textContent="Introduz um código.";msg.className="sync-msg err";}return;}
+  if(msg){msg.textContent="A verificar...";msg.className="sync-msg";}
+  try{
+    const{data,error}=await sb.from("mobility_data").select("exercises,zones,next_id").eq("user_id",val).single();
+    if(error||!data){if(msg){msg.textContent="Código não encontrado.";msg.className="sync-msg err";}return;}
+    const count=data.exercises?.length||0;
+    const area=document.getElementById("sync-change-area");if(!area)return;
+    area.innerHTML=`
+      <div class="sync-section-label">Código verificado</div>
+      <div class="sync-code-box" style="word-break:break-all">${val}</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--text2);margin:10px 0 14px;line-height:1.6">Este código tem <strong>${count}</strong> exercício(s). O que fazer?</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="copy-btn" style="text-align:left" onclick="applyExternalCode('${val}','mine')">
+          <span style="font-weight:500;color:var(--text)">Ficar com os meus dados</span><br>
+          <span style="font-size:11px;color:var(--text3)">Usa o novo código mas mantém os teus exercícios</span>
+        </button>
+        <button class="copy-btn" style="text-align:left" onclick="applyExternalCode('${val}','theirs')">
+          <span style="font-weight:500;color:var(--text)">Usar os dados do outro código</span><br>
+          <span style="font-size:11px;color:var(--text3)">Substitui os teus exercícios pelos desse código</span>
+        </button>
+        <button class="copy-btn" style="text-align:left" onclick="applyExternalCode('${val}','merge')">
+          <span style="font-weight:500;color:var(--text)">Juntar os dois</span><br>
+          <span style="font-size:11px;color:var(--text3)">Combina ambos sem duplicados</span>
+        </button>
+      </div>
+      <div style="text-align:center;margin-top:12px"><span style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;text-decoration:underline" onclick="showUseExistingFlow()">voltar</span></div>
+    `;
+  }catch(e){if(msg){msg.textContent="Erro de ligação.";msg.className="sync-msg err";}}
+}
+
+function confirmFresh(newId){
+  const area=document.getElementById("sync-change-area");if(!area)return;
+  window._freshId=newId;window._freshBuf="";
+  area.innerHTML=`
+    <div style="font-family:var(--mono);font-size:12px;color:#C0392B;margin-bottom:4px;font-weight:500">Confirmar — começar do zero</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:14px;line-height:1.6">Esta acção apaga todos os exercícios. Introduz o PIN para confirmar.</div>
+    <div class="pin-display" id="fresh-pin-display">${Array.from({length:4}).map(()=>`<div class="pin-dot"></div>`).join("")}</div>
+    <div class="pin-error" id="fresh-pin-error"></div>
+    <div class="pin-pad">${[1,2,3,4,5,6,7,8,9,"","0","⌫"].map(k=>`<button class="pin-key" onclick="freshPinKey('${k}')">${k}</button>`).join("")}</div>
+    <div style="text-align:center;margin-top:10px"><span style="font-family:var(--mono);font-size:11px;color:var(--text3);cursor:pointer;text-decoration:underline" onclick="showNewCodeFlow()">voltar</span></div>
+  `;
+}
+
+function freshPinKey(k){
+  let buf=window._freshBuf||"";
+  if(k==="⌫")buf=buf.slice(0,-1);
+  else if(k!==""&&buf.length<4)buf+=k;
+  window._freshBuf=buf;
+  const dots=document.querySelectorAll("#fresh-pin-display .pin-dot");
+  dots.forEach((d,i)=>d.classList.toggle("filled",i<buf.length));
+  if(buf.length===4){
+    if(buf===ADMIN_PIN){
+      window._freshBuf="";
+      applyNewCode(window._freshId,"fresh");
+    } else {
+      document.getElementById("fresh-pin-error").textContent="PIN incorrecto";
+      window._freshBuf="";
+      setTimeout(()=>{dots.forEach(d=>d.classList.remove("filled"));const e=document.getElementById("fresh-pin-error");if(e)e.textContent="";},800);
+    }
+  }
+}
+
+const PROTECTED_PREFIX="bewolf-share-";
+function isProtected(id){return id&&id.startsWith(PROTECTED_PREFIX);}
+
+function applyNewCode(newId, mode){
+  if(mode==="fresh"){
+    const fresh=EXAMPLES_BY_TIPO.map((ex,i)=>({...ex,id:i+1}));
+    state.exercises=fresh;
+    state.activeZones=new Set();state.activeTipos=new Set();
+    state.nextId=fresh.length+1;
+  }
+  userId=newId;localStorage.setItem("mob_user_id",newId);
+  scheduleSave();
+  document.getElementById("sync-code-display") && (document.getElementById("sync-code-display").textContent=newId);
+  document.getElementById("sync-modal")?.remove();
+  render();
+  showToast(mode==="fresh"?"Novo código criado — dados limpos":"Novo código criado");
+}
+
+async function applyExternalCode(extId, mode){
+  // Protect bewolf-share- codes from being overwritten with "mine" or "merge"
+  if(isProtected(extId)&&(mode==="mine"||mode==="merge")){
+    const area=document.getElementById("sync-change-area");
+    if(area){const m=area.querySelector(".sync-msg")||document.createElement("div");m.className="sync-msg err";m.textContent="Códigos bewolf-share- são de leitura. Usa 'Usar os dados do outro código' para importar.";area.appendChild(m);}
+    return;
+  }
+  dot("syncing");
+  try{
+    const{data,error}=await sb.from("mobility_data").select("*").eq("user_id",extId).single();
+    if(error||!data){showToast("Erro ao carregar dados.");dot("error");return;}
+    if(mode==="mine"){
+      userId=extId;localStorage.setItem("mob_user_id",extId);
+      await pushToCloud();
+    } else if(mode==="theirs"){
+      userId=extId;localStorage.setItem("mob_user_id",extId);
+      state.exercises=data.exercises||[];
+      state.zones=data.zones||JSON.parse(JSON.stringify(DEFAULT_ZONES));
+      state.nextId=data.next_id||10;
+    } else if(mode==="merge"){
+      userId=extId;localStorage.setItem("mob_user_id",extId);
+      const existing=new Set(state.exercises.map(e=>e.id));
+      const incoming=(data.exercises||[]).filter(e=>!existing.has(e.id));
+      state.exercises=[...state.exercises,...incoming];
+      // merge zones
+      const existingZoneKeys=new Set(state.zones.map(z=>z.key));
+      const incomingZones=(data.zones||[]).filter(z=>!existingZoneKeys.has(z.key));
+      state.zones=[...state.zones,...incomingZones];
+      state.nextId=Math.max(state.nextId,data.next_id||0)+1;
+    }
+    state.activeZones=new Set();state.activeTipos=new Set();
+    saveLocal();await pushToCloud();
+    document.getElementById("sync-modal")?.remove();
+    render();
+    showToast("Código actualizado");
+  }catch(e){showToast("Erro de ligação.");dot("error");}
+}
+
+// ── RENDER ────────────────────────────────────────────────
+function render(){
+  const zoneMap=zm();
+  const fw=document.getElementById("filter-wrap");if(fw)fw.style.visibility="visible";
+
+  // Helper
+  function tipoClass(tipo){if(!tipo)return"t-none";const t=tipo.toLowerCase();if(t.includes("ativo")||t.includes("ativa"))return"t-ativo";if(t.includes("exerc"))return"t-exer";if(t.includes("along"))return"t-along";return"t-none";}
+
+  // Count
+  document.getElementById("count-pill").textContent=state.exercises.length+(state.exercises.length===1?" exercício":" exercícios");
+
+  const xIcon=`<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 1l8 8M9 1l-8 8"/></svg>`;
+
+  // Tipo filter row — multi-select, centred, X absolutely positioned left
+  const allTipos=[...new Set(state.exercises.map(e=>e.tipo).filter(Boolean))].sort();
+  document.getElementById("tipo-filters").innerHTML=
+    (state.activeTipos.size>0?`<button class="tipo-row-reset" onclick="state.activeTipos.clear();state.activeZones.clear();render()" title="Limpar">${xIcon}</button>`:"") +
+    allTipos.map(t=>`<button class="f-btn tipo ${tipoClass(t)} ${state.activeTipos.has(t)?"active":""}" onclick="toggleTipo('${t}')">${t}</button>`).join("");
+
+  // Região filter row — zone buttons coloured, X at left, multi-select
+  const relevantExs=state.activeTipos.size===0?state.exercises:state.exercises.filter(e=>state.activeTipos.has(e.tipo));
+  const relevantZoneKeys=new Set(relevantExs.map(e=>e.zone));
+  const visibleZones=state.zones.filter(z=>relevantZoneKeys.has(z.key));
+  document.getElementById("filters").innerHTML=
+    (state.activeZones.size>0?`<button class="filter-reset" onclick="state.activeZones.clear();render()" title="Limpar">${xIcon}</button>`:"") +
+    visibleZones.map(z=>{
+      const active=state.activeZones.has(z.key);
+      const style=active?`background:${z.color};color:#F0EEE8;border-color:${z.color}`:`color:${z.color};border-color:${z.color}`;
+      return `<button class="f-btn" style="${style}" onclick="toggleZone('${z.key}')">${z.label}</button>`;
+    }).join("");
+
+  // Apply filters
+  const filtered=state.exercises.filter(e=>{
+    const tipoOk=state.activeTipos.size===0||state.activeTipos.has(e.tipo);
+    const zoneOk=state.activeZones.size===0||state.activeZones.has(e.zone);
+    return tipoOk&&zoneOk;
+  });
+
+  const main=document.getElementById("main");
+  main.innerHTML=(!filtered.length?`<div class="empty">Sem exercícios nesta zona.</div>`:
+    filtered.map(ex=>{
+      const z=zoneMap[ex.zone]||{label:ex.zone,color:"#888780",bg:"#F1EFE8",tipo:""};
+      const open=openCards.has(ex.id);
+      const cardBorder=z.color||"transparent";
+      const tipoBg=ex.tipo?{"t-along":"rgba(14,80,65,0.04)","t-exer":"rgba(12,68,124,0.04)","t-ativo":"rgba(186,117,23,0.04)"}[tipoClass(ex.tipo)]||"":"";
+      return `<div class="card" style="border-left-color:${cardBorder};${tipoBg?`background:${tipoBg}`:""}">
+        <div class="card-head" onclick="toggleCard(${ex.id})">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="zone-tag" style="background:${z.bg};color:${z.color}">${z.label}</span>
+              ${ex.tipo?`<span class="ex-tipo-tag ${tipoClass(ex.tipo)}">${ex.tipo}</span>`:""}
+              ${ex.hold?`<span class="hold-tag">${ex.hold}</span>`:""}
+            </div>
+            <div class="card-name">${ex.name}</div>
+          </div>
+          <svg class="chevron ${open?"open":""}" id="chev-${ex.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-body ${open?"open":""}" id="body-${ex.id}">
+          <div class="card-body-inner">
+            ${ex.desc?`<p class="card-desc">${ex.desc}</p>`:""}
+            <div class="steps-list">
+              ${ex.steps.map((s,i)=>`<div class="step-block">
+                ${s.img?`<img class="step-block-img" src="${s.img}" alt="${s.label}" />`:`<div class="step-block-placeholder">sem foto</div>`}
+                <div class="step-block-label">
+                  <span class="step-block-num">${i+1}.</span>
+                  <span class="step-block-name">${s.label||"Passo "+(i+1)}</span>
+                </div>
+              </div>`).join("")}
+            </div>
+            ${isAdmin?`<div class="card-footer">
+              <button class="rm-btn" onclick="deleteEx(${ex.id})">remover</button>
+              <button class="edit-btn" onclick="openModal(${ex.id})">editar</button>
+            </div>`:""}
+          </div>
+        </div>
+      </div>`;
+    }).join("")
+  );
+  if(isAdmin)main.innerHTML+=`<button class="add-card" onclick="openModal()"><span class="add-icon">+</span> adicionar exercício</button>`;
+  initFiltersScroll();
+}
+
+// ── FILTER TOGGLES ───────────────────────────────────────
+function toggleTipo(t){
+  if(state.activeTipos.has(t))state.activeTipos.delete(t);
+  else state.activeTipos.add(t);
+  state.activeZones.clear(); // reset zone selection on tipo change
+  render();
+}
+function toggleZone(k){
+  if(state.activeZones.has(k))state.activeZones.delete(k);
+  else state.activeZones.add(k);
+  render();
+}
+
+// Drag-to-scroll for filter rows on desktop
+function initDragScroll(el){
+  if(!el||el._dragInited)return;
+  el._dragInited=true;
+  let down=false,startX=0,scrollLeft=0;
+  el.addEventListener("mousedown",e=>{
+    if(e.target.closest("button"))return;
+    down=true;el.style.cursor="grabbing";startX=e.pageX-el.offsetLeft;scrollLeft=el.scrollLeft;
+  });
+  window.addEventListener("mouseup",()=>{down=false;if(el)el.style.cursor="grab";});
+  el.addEventListener("mousemove",e=>{if(!down)return;e.preventDefault();el.scrollLeft=scrollLeft-(e.pageX-el.offsetLeft-startX);});
+}
+function initFiltersScroll(){
+  initDragScroll(document.getElementById("filters"));
+}
+
+loadFromCloud();
+</script>
+</body>
+</html>
